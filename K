@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simulated Phishing Demo (SAFE)</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Arial;max-width:900px;margin:30px auto;padding:20px;background:#f7f7fb}
+    .warn{background:#fff3cd;border-left:6px solid #ffcc00;padding:12px;margin-bottom:16px}
+    .box{background:#fff;border:1px solid #e6e6e9;padding:18px;margin:12px 0;border-radius:8px}
+    button{padding:10px 16px;border-radius:6px;border:0;cursor:pointer}
+    .danger{background:#e74c3c;color:white}
+    .ok{background:#2ecc71;color:white}
+    label{display:block;margin:8px 0}
+    .scope{background:#fafafa;border:1px dashed #ddd;padding:10px;border-radius:6px;margin:8px 0}
+    .result{margin-top:12px;padding:12px;border-radius:6px;background:#eef9ff;border:1px solid #cfeefc}
+  </style>
+</head>
+<body>
+  <h1>Simulated Phishing / Malicious Link Demo — SAFE</h1>
+
+  <div class="warn">
+    <strong>Important:</strong> This is a harmless simulation. <em>Do not</em> enter real passwords or tokens. Nothing you type will be sent anywhere.
+  </div>
+
+  <div class="box">
+    <h3>Demo 1 — Fake Login Page</h3>
+    <p>This simulates what a malicious login page could look like. If you press submit, the page will <strong>not</strong> send your credentials; it will show an explanation instead.</p>
+    <form id="fakeLogin">
+      <label>Username<input name="user" placeholder="admin@example.com"></label>
+      <label>Password<input name="pass" type="password" placeholder="password"></label>
+      <button type="submit" class="danger">Submit (Simulation)</button>
+    </form>
+    <div id="loginResult" class="result" style="display:none"></div>
+  </div>
+
+  <div class="box">
+    <h3>Demo 2 — Fake OAuth / App Consent</h3>
+    <p>This simulates an OAuth consent screen that requests dangerous permissions.</p>
+    <div class="scope">
+      <strong>App:</strong> <em>“Admin Tools” (SIMULATION)</em><br>
+      <strong>Requested permissions:</strong>
+      <ul>
+        <li>Ban members</li>
+        <li>Kick members</li>
+        <li>Manage messages</li>
+        <li>Manage roles</li>
+      </ul>
+    </div>
+    <button id="authorizeBtn" class="danger">Authorize (Simulation)</button>
+    <div id="authResult" class="result" style="display:none"></div>
+  </div>
+
+  <div class="box">
+    <h3>Phishing indicators checklist (show this to your admin)</h3>
+    <ul>
+      <li>Check the domain — does it match the expected site?</li>
+      <li>Look for HTTPS and correct certificate (padlock alone isn't enough).</li>
+      <li>Shortened or weird subdomains (e.g., random words before the real domain).</li>
+      <li>Unexpected OAuth consent screens asking for powerful scopes.</li>
+      <li>Urgent/angry language: “Verify now or lose access.”</li>
+      <li>Sender identity mismatch (imposter emails/messages).</li>
+    </ul>
+  </div>
+
+  <script>
+    document.getElementById('fakeLogin').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const r = document.getElementById('loginResult');
+      r.style.display = 'block';
+      r.innerHTML = '<strong>Simulation result:</strong> You just clicked a fake login. <br><br>If this had been a real phishing page, entering credentials here would have given the attacker your password. Always check the URL and never enter credentials on untrusted pages.';
+    });
+
+    document.getElementById('authorizeBtn').addEventListener('click', function () {
+      const r = document.getElementById('authResult');
+      r.style.display = 'block';
+      r.innerHTML = '<strong>Simulation result:</strong> You clicked to authorize a third-party app. <br><br>If this were a real malicious OAuth flow, an attacker could get a token that allows them to perform admin actions. Only authorize apps you trust, and confirm the redirect domain is correct.';
+    });
+  </script>
+</body>
+</html>
